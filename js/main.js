@@ -315,5 +315,41 @@ themeToggle.addEventListener('click', () => {
   try { localStorage.setItem('theme', next); } catch (err) { /* storage blocked: theme lasts this page only */ }
 });
 
+/* ---------- Colour theme picker ---------- */
+// Classic is the default (no data-palette attribute); the saved palette is applied in <head>.
+const paletteToggle = document.getElementById('paletteToggle');
+const paletteMenu = document.getElementById('paletteMenu');
+const paletteOptions = paletteMenu.querySelectorAll('[data-palette]');
+
+function setPalette(palette) {
+  if (palette === 'classic') delete document.documentElement.dataset.palette;
+  else document.documentElement.dataset.palette = palette;
+  paletteOptions.forEach(opt => opt.setAttribute('aria-checked', String(opt.dataset.palette === palette)));
+}
+setPalette(document.documentElement.dataset.palette || 'classic');
+
+function togglePaletteMenu(open) {
+  paletteMenu.hidden = !open;
+  paletteToggle.setAttribute('aria-expanded', String(open));
+}
+
+paletteToggle.addEventListener('click', () => togglePaletteMenu(paletteMenu.hidden));
+
+paletteOptions.forEach(opt => opt.addEventListener('click', () => {
+  document.documentElement.classList.add('theme-fade');
+  setTimeout(() => document.documentElement.classList.remove('theme-fade'), 350);
+  setPalette(opt.dataset.palette);
+  try { localStorage.setItem('palette', opt.dataset.palette); } catch (err) { /* storage blocked: palette lasts this page only */ }
+  togglePaletteMenu(false);
+  paletteToggle.focus();
+}));
+
+document.addEventListener('click', e => {
+  if (!paletteMenu.hidden && !e.target.closest('.palette-picker')) togglePaletteMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !paletteMenu.hidden) { togglePaletteMenu(false); paletteToggle.focus(); }
+});
+
 /* ---------- Footer year ---------- */
 document.getElementById('year').textContent = new Date().getFullYear();
