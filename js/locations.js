@@ -11,7 +11,7 @@ const WHATSAPP_NUMBER = '916280943214';
 const LOCATIONS = {
   ludhiana: {
     name: 'Ludhiana', region: 'Ludhiana & Punjab', role: 'Head office', group: 'india', map: [54, 33], coords: [30.90, 75.85],
-    address: '10-A, Link Road, Industrial Estate, near Partap Chowk, Dholewal Chowk, Ludhiana, Punjab 141001', phone: ['+916280943214', '+91 62809 43214'],
+    address: '10-A, Link Road, Industrial Estate, near Partap Chowk, Dholewal Chowk, Ludhiana, Punjab 141001', phones: [['+916280943214', '+91 62809 43214'], ['+916239831697', '+91 62398 31697']],
     local: 'Ludhiana is our headquarters and the base for our work across India and overseas.',
     photos: ['about-sem-stall.webp', 'service-turnkey.webp'],
     venues: [
@@ -177,7 +177,7 @@ function showLocation(id, addToHistory) {
   addressEl.hidden = !loc.address;
   addressEl.innerHTML = loc.address
     ? `<svg class="icon"><use href="#i-pin"/></svg><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(loc.address)}" target="_blank" rel="noopener">${escapeHtml(loc.address)}</a><br>
-       <svg class="icon"><use href="#i-phone"/></svg><a href="tel:${loc.phone[0]}">${loc.phone[1]}</a>`
+       <svg class="icon"><use href="#i-phone"/></svg>${loc.phones.map(([tel, label]) => `<a href="tel:${tel}">${label}</a>`).join(' · ')}`
     : '';
 
   page.venues.innerHTML = loc.venues.map(v => `
