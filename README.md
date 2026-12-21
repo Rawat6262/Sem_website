@@ -31,6 +31,16 @@ python -m http.server 5500
 
 then visit http://localhost:5500.
 
+## Deploy
+
+Pushing to `main` deploys automatically to two places:
+
+- **semgroup.in**: the server checks GitHub every minute and fast-forwards `/var/www/semgroup.in`
+  (`/usr/local/bin/deploy-semgroup.sh`, run by `/etc/cron.d/semgroup-deploy`). Each deploy is logged
+  in `/var/log/semgroup-deploy.log`. Don't edit files in that folder directly: a fast-forward can't
+  apply on top of local changes, so deploys would stop.
+- **GitHub Pages**: https://rawat6262.github.io/Sem_website/
+
 ## Quote form
 
 Enquiries are emailed through [Web3Forms](https://web3forms.com). The access key is set in `js/main.js`
