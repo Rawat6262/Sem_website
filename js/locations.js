@@ -4,7 +4,7 @@
    need a link in the Locations dropdown in each page's navbar.
    ========================================================= */
 
-const WHATSAPP_NUMBER = '916280943214';
+const WHATSAPP_NUMBER = '916239831697';
 
 // map: position on the simplified map, in percent. coords: real latitude and longitude, used by the office finder.
 // venues: add image: 'images/venues/name.webp' to show a photo instead of the illustration.
